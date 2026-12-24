@@ -229,3 +229,18 @@ CSV بأسماء أعمدة غريبة، ورفع PDF وDOCX حقيقيين من
 - دقة المطابقة نفسها لسه ما اتقاستش على أزواج مراجعة يدويًا، فمفيش رقم دقة
   للمطابقة في الموقع. اللي معروض بأرقام هو التصنيف بس، لأنه هو اللي ليه test set
   وتقارير.
+
+git config --global user.name "ezzattamerai"
+git config --global user.email "ezzattamerai@gmail.com"
+git commit -m "CareerPath AI: CV analysis, BERT domain classification, job matching"
+git branch -M main
+ezzattamerai@gmail.com 
+
+
+echo "# CareerPath-AI" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/ezzattamerai/CareerPath-AI.git
+git push -u origin main
