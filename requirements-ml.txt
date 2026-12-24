@@ -1,0 +1,7 @@
+# The heavy half: the trained BERT classifier and optional Sentence-BERT
+# matching. Install this once model.safetensors is in place.
+-r requirements.txt
+torch>=2.4
+transformers>=4.44
+sentence-transformers>=3.0
+safetensors>=0.4

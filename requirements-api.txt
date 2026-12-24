@@ -1,0 +1,6 @@
+# Optional: the FastAPI version of the site, and the test suite's API checks.
+-r requirements.txt
+fastapi>=0.115
+uvicorn[standard]>=0.32
+python-multipart>=0.0.12
+httpx>=0.27

@@ -1,0 +1,35 @@
+== BERT bert-base-uncased (test) ==
+Accuracy: 0.8835
+Macro    P/R/F1: 0.8675 / 0.8645 / 0.8628
+Weighted P/R/F1: 0.8896 / 0.8835 / 0.8830
+
+                        precision    recall  f1-score   support
+
+            ACCOUNTANT       1.00      1.00      1.00        12
+              ADVOCATE       0.91      0.83      0.87        12
+           AGRICULTURE       1.00      1.00      1.00         6
+               APPAREL       0.62      0.56      0.59         9
+                  ARTS       0.57      0.73      0.64        11
+            AUTOMOBILE       0.67      0.67      0.67         3
+              AVIATION       1.00      1.00      1.00        12
+               BANKING       1.00      0.75      0.86        12
+                   BPO       0.50      0.50      0.50         2
+  BUSINESS-DEVELOPMENT       0.80      1.00      0.89        12
+                  CHEF       0.83      0.83      0.83        12
+          CONSTRUCTION       1.00      1.00      1.00        11
+            CONSULTANT       1.00      0.92      0.96        12
+              DESIGNER       0.91      1.00      0.95        10
+         DIGITAL-MEDIA       0.80      0.89      0.84         9
+           ENGINEERING       1.00      0.92      0.96        12
+               FINANCE       0.92      1.00      0.96        12
+               FITNESS       0.89      0.67      0.76        12
+            HEALTHCARE       0.73      0.67      0.70        12
+                    HR       1.00      1.00      1.00        11
+INFORMATION-TECHNOLOGY       0.92      1.00      0.96        12
+      PUBLIC-RELATIONS       0.83      0.91      0.87        11
+                 SALES       1.00      0.92      0.96        12
+               TEACHER       0.91      1.00      0.95        10
+
+              accuracy                           0.88       249
+             macro avg       0.87      0.86      0.86       249
+          weighted avg       0.89      0.88      0.88       249

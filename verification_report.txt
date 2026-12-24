@@ -1,0 +1,110 @@
+
+=== 1) البيئة والمكتبات ===
+Python 3.14.0 | D:\Materials\Third year\التعلم العميق\Project Done\CareerPath-AI\CareerPath-AI\.venv\Scripts\python.exe
+[PASS] مكتبة streamlit -- 1.68.0
+[PASS] مكتبة torch -- 2.16.0+cpu
+[PASS] مكتبة transformers -- 5.27.1
+[PASS] مكتبة pymupdf -- 2.3
+[PASS] مكتبة docx -- 1.2.0
+[PASS] مكتبة sklearn -- 1.10.0
+
+=== 2) الداتا على القرص ===
+فولدر الداتا: D:\Materials\Third year\التعلم العميق\Project Done\CareerPath-AI\CareerPath-AI\data
+[PASS] ملفات data/processed -- 23 ملف CSV
+       careerpath_master.csv  (39.37 MB)
+       cvs_real_test.csv  (1.47 MB)
+       cvs_real_train.csv  (11.26 MB)
+       cvs_real_val.csv  (1.41 MB)
+       cvs_synthetic_test.csv  (0.57 MB)
+       cvs_synthetic_train.csv  (4.56 MB)
+       cvs_synthetic_val.csv  (0.57 MB)
+       domain_pairs_all.csv  (48.84 MB)
+       domain_pairs_test.csv  (4.8 MB)
+       domain_pairs_train.csv  (38.92 MB)
+       domain_pairs_val.csv  (4.92 MB)
+       esco_occupation_skill_relations.csv  (26.57 MB)
+       esco_occupations.csv  (1.98 MB)
+       esco_skills.csv  (6.39 MB)
+       jobs_real_test.csv  (1.82 MB)
+       jobs_real_train.csv  (14.19 MB)
+       jobs_real_val.csv  (1.74 MB)
+       jobs_synthetic_test.csv  (0.17 MB)
+       jobs_synthetic_train.csv  (1.33 MB)
+       jobs_synthetic_val.csv  (0.17 MB)
+       matches_pairs.csv  (1.84 MB)
+       synthetic_jobs_structured.csv  (1.33 MB)
+       synthetic_resumes_structured.csv  (4.14 MB)
+[PASS] data/raw موجود
+[PASS] قراءة jobs_real_train.csv -- 3,179 صف | الأعمدة المتعرف عليها: {'title': 'title', 'description': 'text', 'skills': 'skills', 'domain': 'label', 'level': 'seniority', 'source': 'source', 'id': 'uid'}
+[PASS] قراءة jobs_real_val.csv -- 398 صف | الأعمدة المتعرف عليها: {'title': 'title', 'description': 'text', 'skills': 'skills', 'domain': 'label', 'level': 'seniority', 'source': 'source', 'id': 'uid'}
+[PASS] قراءة jobs_real_test.csv -- 398 صف | الأعمدة المتعرف عليها: {'title': 'title', 'description': 'text', 'skills': 'skills', 'domain': 'label', 'level': 'seniority', 'source': 'source', 'id': 'uid'}
+[PASS] قراءة synthetic_jobs_structured.csv -- 2,500 صف | الأعمدة المتعرف عليها: {'title': 'job_title', 'description': 'description', 'skills': 'requirements', 'domain': 'industry', 'level': 'seniority', 'id': 'job_id'}
+[PASS] قراءة jobs_synthetic_train.csv -- 2,000 صف | الأعمدة المتعرف عليها: {'title': 'title', 'description': 'text', 'skills': 'skills', 'domain': 'label', 'level': 'seniority', 'source': 'source', 'id': 'uid'}
+[PASS] قراءة jobs_synthetic_val.csv -- 250 صف | الأعمدة المتعرف عليها: {'title': 'title', 'description': 'text', 'skills': 'skills', 'domain': 'label', 'level': 'seniority', 'source': 'source', 'id': 'uid'}
+[PASS] قراءة jobs_synthetic_test.csv -- 250 صف | الأعمدة المتعرف عليها: {'title': 'title', 'description': 'text', 'skills': 'skills', 'domain': 'label', 'level': 'seniority', 'source': 'source', 'id': 'uid'}
+
+=== 3) الوظايف اللي الموقع بيقارن بيها فعلًا ===
+[PASS] الوضع: داتا حقيقية -- 4,676 وظيفة (حقيقي 3,741 / سينثيتك 935)
+       من jobs_real_train.csv: 3,032
+       من jobs_real_val.csv: 357
+       من jobs_real_test.csv: 352
+       من synthetic_jobs_structured.csv: 240
+       من jobs_synthetic_train.csv: 665
+       من jobs_synthetic_val.csv: 8
+       من jobs_synthetic_test.csv: 22
+[PASS] وظايف ليها مهارات -- 4,670/4,676 (100%)
+[PASS] وظايف ليها وصف محترم -- 4,434/4,676 (95%)
+       عينة عناوين: Director of Human Resources | Human Resources Generalist (Hybrid Role) | Human Resources Manager | Human Resources Generalist | Human Resources Information System Specialist
+       ملحوظة: الحد الأقصى المحمّل 6,000 وظيفة عشان السرعة، ويتغير بـ CAREERPATH_MAX_JOBS
+
+=== 4) المهارات و ESCO ===
+[PASS] ESCO اتحمّلت من الداتا -- القاموس 10,961 مهارة (الأساسي المدمج 173)
+[PASS] استخراج مهارات من نص -- Python, PyTorch, Scikit-learn, SIEM, Splunk, Adobe Premiere Pro, PostgreSQL
+
+=== 5) ملفات المجالات متعلمة من داتاك؟ ===
+[PASS] المجالات متعلمة من الداتا -- من 3,817 وظيفة، 11 مجال ليه عينة كافية
+       Data Scientist: 2,255 وظيفة | أهم مهاراته: Python, Machine Learning, Statistics, Scikit-learn, Database Management Systems
+       Sales Representative: 526 وظيفة | أهم مهاراته: Sales, Communication, Negotiation, CRM, Customer Service
+       Accountant / Finance: 318 وظيفة | أهم مهاراته: Accounting, Financial Analysis, Excel, Communication, Problem Solving
+       HR Specialist: 206 وظيفة | أهم مهاراته: Communication, Recruitment, Teamwork, Problem Solving, Payroll
+       Project Manager: 193 وظيفة | أهم مهاراته: Agile, Project Management, Communication, Jira, Problem Solving
+       Machine Learning Engineer: 124 وظيفة | أهم مهاراته: Python, Machine Learning, Deep Learning, PyTorch, TensorFlow
+       Data Analyst: 93 وظيفة | أهم مهاراته: Data Visualization, Power BI, Python, Pandas, Tableau
+       IT Support: 46 وظيفة | أهم مهاراته: IT Support, Active Directory, Customer Service, Communication, Networking
+       Backend Developer: 39 وظيفة | أهم مهاراته: REST APIs, Docker, CI/CD, PostgreSQL, Git
+       DevOps / Cloud Engineer: 9 وظيفة | أهم مهاراته: Linux, Teamwork, Communication, Problem Solving, Docker
+       Cybersecurity Analyst: 8 وظيفة | أهم مهاراته: Cybersecurity, Network Security, Teamwork, Communication, Problem Solving
+
+=== 6) موديل BERT: موجود ومتدرب؟ ===
+[PASS] ملف الأوزان model.safetensors -- 438 MB
+[PASS] المعمارية -- BertForSequenceClassification, 24 مجال, hidden 768, layers 12
+[PASS] رأس التصنيف موجودة في الأوزان -- classifier.weight (24, 768)
+[PASS] مفيش مفاتيح ناقصة أو زيادة -- ناقص 0 / زيادة 0
+       عدد الباراميترات: 109.5 مليون
+[PASS] تنبؤ CHEF -- CHEF 97.3%, CONSULTANT 0.3%, ARTS 0.2%
+[PASS] تنبؤ AGRICULTURE -- AGRICULTURE 86.5%, FINANCE 1.7%, ADVOCATE 1.2%
+[PASS] تنبؤ INFORMATION-TECHNOLOGY -- INFORMATION-TECHNOLOGY 56.5%, TEACHER 11.7%, AGRICULTURE 6.7%
+[PASS] تنبؤ INFORMATION-TECHNOLOGY -- INFORMATION-TECHNOLOGY 26.3%, BPO 17.5%, CONSULTANT 10.8%
+       الخلاصة: 4/4 صح. رأس عشوائية ما تقدرش تعمل كده، فده دليل تدريب فعلي.
+       دقة الاختبار الرسمية من تقرير العضو التالت: 88.35% مقابل 63.45% للـ TF-IDF baseline
+
+=== 7) استخراج النص من PDF و DOCX ===
+[PASS] PDF -- 10 كلمة
+[PASS] DOCX -- 9 كلمة
+
+=== 8) تجربة كاملة: تلات CVs من مجالات مختلفة ===
+[PASS] CV Machine Learning Engineer -- المجال الأول: Machine Learning Engineer (33%) | 25 مهارة | BERT: Engineering 44.2% (BERT (trained))
+       أقرب وظايف من الداتا: Senior Scientist I 56 | Data Scientist 53 | Applied Scientist 52
+       مهارات ناقصة مقترحة: 2D/3D geometry
+[PASS] CV Cybersecurity Analyst -- المجال الأول: Cybersecurity Analyst (45%) | 20 مهارة | BERT: Banking 32.8% (BERT (trained))
+       أقرب وظايف من الداتا: Threat Hunting Analyst /Information Technology Specialist 3 (Information Security), ref 5776-10AR 39 | Threat Hunting Analyst /Information Technology Specialist 3 (Information Security), ref 5774M-10BR 36 | Tier 1 JSOC Analyst/Information Technology Specialist 3 (Information Security), ref 5774-Tier 1 36
+       مهارات ناقصة مقترحة: Communication, Problem Solving, Teamwork, Log Analysis
+[PASS] CV Video Editor -- المجال الأول: Video Editor (32%) | 13 مهارة | BERT: Digital Media 58.4% (BERT (trained))
+       أقرب وظايف من الداتا: Data Scientist 14 | Business Development Consultant 14 | Data Scientist 7
+
+=== 9) كود الواجهة ===
+[PASS] streamlit_app.py بيترجم من غير أخطاء صياغة
+
+=== النتيجة ===
+PASS 35 | WARN 0 | FAIL 0
+FAIL معناها حاجة واقفة بجد. WARN غالبًا حد في الداتا أو تغطيتها، مش عطل كود.

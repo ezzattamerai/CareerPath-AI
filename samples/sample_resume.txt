@@ -1,0 +1,24 @@
+AHMED MOHAMED
+Email: ahmed.mohamed@example.com
+Phone: +20 100 123 4567
+PROFESSIONAL SUMMARY
+Computer Science graduate interested in Data Analysis and Python development.
+Skilled in preparing datasets, building dashboards, and presenting insights.
+EDUCATION
+B.Sc. in Computer Science - Example University (2022-2026)
+Relevant coursework: Database Systems, Statistics, Data Structures, Machine Learning.
+TECHNICAL SKILLS
+Programming: Python, SQL, C++
+Data Analysis: Pandas, NumPy, Excel, Matplotlib
+Machine Learning: Scikit-learn, preprocessing, classification, regression
+PROJECTS
+Sales Data Analysis - Python, Pandas, Power BI
+Cleaned a sales dataset and created an interactive dashboard.
+EXPERIENCE
+Data Analysis Intern - Example Analytics (Jun 2025 - Aug 2025)
+Prepared weekly reports and visualized key performance indicators.
+CERTIFICATIONS
+Python for Data Analysis - Example Academy (2025)
+LANGUAGES
+Arabic: Native
+English: Good

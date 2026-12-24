@@ -1,0 +1,35 @@
+== Baseline TF-IDF + LogReg (test) ==
+Accuracy: 0.6345
+Macro    P/R/F1: 0.6386 / 0.6137 / 0.5802
+Weighted P/R/F1: 0.6637 / 0.6345 / 0.6042
+
+                        precision    recall  f1-score   support
+
+            ACCOUNTANT       0.61      0.92      0.73        12
+              ADVOCATE       0.45      0.42      0.43        12
+           AGRICULTURE       0.67      0.33      0.44         6
+               APPAREL       1.00      0.11      0.20         9
+                  ARTS       0.00      0.00      0.00        11
+            AUTOMOBILE       0.60      1.00      0.75         3
+              AVIATION       0.90      0.75      0.82        12
+               BANKING       1.00      0.75      0.86        12
+                   BPO       0.00      0.00      0.00         2
+  BUSINESS-DEVELOPMENT       0.46      0.92      0.61        12
+                  CHEF       0.80      0.67      0.73        12
+          CONSTRUCTION       0.64      0.82      0.72        11
+            CONSULTANT       1.00      0.17      0.29        12
+              DESIGNER       0.67      0.60      0.63        10
+         DIGITAL-MEDIA       0.62      0.56      0.59         9
+           ENGINEERING       0.80      0.67      0.73        12
+               FINANCE       0.78      0.58      0.67        12
+               FITNESS       1.00      0.75      0.86        12
+            HEALTHCARE       0.46      0.50      0.48        12
+                    HR       0.71      0.91      0.80        11
+INFORMATION-TECHNOLOGY       0.60      1.00      0.75        12
+      PUBLIC-RELATIONS       0.56      0.82      0.67        11
+                 SALES       0.43      0.50      0.46        12
+               TEACHER       0.56      1.00      0.71        10
+
+              accuracy                           0.63       249
+             macro avg       0.64      0.61      0.58       249
+          weighted avg       0.66      0.63      0.60       249
