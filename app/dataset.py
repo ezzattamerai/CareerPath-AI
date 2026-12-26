@@ -40,8 +40,7 @@ JOB_FILES = [
     "jobs_synthetic_test.csv",
 ]
 
-# Column spellings, most specific first. Keys are compared with punctuation
-# and case removed, so "Job Title", "job_title" and "jobTitle" all match.
+
 COLUMN_CANDIDATES = {
     "title": ["jobtitle", "title", "position", "role", "occupation", "jobname", "name"],
     "description": [

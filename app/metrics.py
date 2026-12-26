@@ -6,7 +6,7 @@ The originals live in ``docs/reports/bert_report.txt`` and
 proposal explicitly says not to claim accuracy you can't document.
 """
 
-# label, support, BERT F1, baseline F1
+
 PER_CLASS = [
     ("ACCOUNTANT", 12, 1.00, 0.73),
     ("ADVOCATE", 12, 0.87, 0.43),

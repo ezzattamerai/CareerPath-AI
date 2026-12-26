@@ -41,7 +41,7 @@ for pkg in ("streamlit", "torch", "transformers", "pymupdf", "docx", "sklearn"):
         status = "WARN" if pkg == "sklearn" else "FAIL"
         check(status, f"مكتبة {pkg}", "مش متثبتة")
 
-from app import config, dataset, skills  # noqa: E402
+from app import config, dataset, skills
 
 section("2) الداتا على القرص")
 say(f"فولدر الداتا: {config.DATA_DIR}")
@@ -92,7 +92,7 @@ check("PASS" if ds["esco_loaded"] else "FAIL", "ESCO اتحمّلت من الد�
 found = skills.extract_skills("Python, PyTorch, scikit-learn, SIEM, Splunk, Premiere Pro, PostgreSQL")
 check("PASS" if len(found) >= 6 else "WARN", "استخراج مهارات من نص", ", ".join(found))
 
-from app import review  # noqa: E402
+from app import review
 
 section("5) ملفات المجالات متعلمة من داتاك؟")
 src = review.profile_source()
@@ -158,7 +158,7 @@ if weights.is_file():
         check("FAIL", "تحميل الموديل", f"{type(exc).__name__}: {exc}")
 
 section("7) استخراج النص من PDF و DOCX")
-from app import extractor  # noqa: E402
+from app import extractor
 try:
     import pymupdf
     with tempfile.TemporaryDirectory() as tmp:
@@ -177,7 +177,7 @@ except Exception as exc:
     check("WARN", "اختبار الملفات", str(exc))
 
 section("8) تجربة كاملة: تلات CVs من مجالات مختلفة")
-from app.analysis import analyse  # noqa: E402
+from app.analysis import analyse
 CVS = {
     "Machine Learning Engineer": """Ahmed Samir
 Machine Learning Engineer | ahmed@mail.com

@@ -184,7 +184,7 @@ tab_profile, tab_jobs, tab_gap, tab_cv = st.tabs(
     ["الملف · Profile", "الوظايف · Job matches", "اللي ناقصك · Skill gap", "تحليل الـ CV"]
 )
 
-# ---------------------------------------------------------------- Profile
+
 with tab_profile:
     skills_col, fit_col = st.columns(2, gap="large")
     with skills_col:
@@ -246,7 +246,7 @@ with tab_profile:
             else:
                 st.caption("القسم ده مش موجود في الـ CV.")
 
-# ------------------------------------------------------------------- Jobs
+
 with tab_jobs:
     for index, job in enumerate(matches, start=1):
         meta = " · ".join(str(m) for m in [job["company"], job["location"], job.get("domain"), job.get("level")] if m)
@@ -266,7 +266,7 @@ with tab_jobs:
             """,
         )
 
-# --------------------------------------------------------------- Skill gap
+
 with tab_gap:
     st.subheader("مهارات محتاج تطورها")
     st.caption("مرتبة حسب عدد أنسب وظايفك اللي كل مهارة واقفة في طريقها دلوقتي.")
@@ -292,7 +292,7 @@ with tab_gap:
                     """,
                 )
 
-# -------------------------------------------------------------- CV review
+
 with tab_cv:
     score_col, detail_col = st.columns([1, 2], gap="large")
     with score_col:

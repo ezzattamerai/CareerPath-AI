@@ -24,9 +24,9 @@ from functools import lru_cache
 
 from . import config
 
-# Canonical name -> spellings we accept in text (lowercase).
+
 BUILTIN_SKILLS: dict[str, list[str]] = {
-    # Languages
+
     "Python": ["python"],
     "SQL": ["sql"],
     "Java": ["java"],
@@ -46,7 +46,7 @@ BUILTIN_SKILLS: dict[str, list[str]] = {
     "HTML": ["html", "html5"],
     "CSS": ["css", "css3"],
     "Bash": ["bash", "shell scripting"],
-    # Data analysis
+
     "Pandas": ["pandas"],
     "NumPy": ["numpy"],
     "Excel": ["excel", "microsoft excel", "spreadsheets"],
@@ -61,7 +61,7 @@ BUILTIN_SKILLS: dict[str, list[str]] = {
     "A/B Testing": ["a/b testing", "ab testing", "experimentation"],
     "ETL": ["etl", "data pipelines", "data pipeline"],
     "Exploratory Data Analysis": ["exploratory data analysis", "eda"],
-    # Machine learning / AI
+
     "Machine Learning": ["machine learning"],
     "Deep Learning": ["deep learning", "neural networks", "neural network"],
     "Scikit-learn": ["scikit-learn", "scikit learn", "sklearn"],
@@ -84,7 +84,7 @@ BUILTIN_SKILLS: dict[str, list[str]] = {
     "LLMs": ["llm", "llms", "large language models", "generative ai", "prompt engineering"],
     "MLOps": ["mlops", "model deployment", "model serving"],
     "OCR": ["ocr", "tesseract"],
-    # Backend / web
+
     "Django": ["django"],
     "Flask": ["flask"],
     "FastAPI": ["fastapi"],
@@ -102,7 +102,7 @@ BUILTIN_SKILLS: dict[str, list[str]] = {
     "Microservices": ["microservices"],
     "Web Scraping": ["web scraping", "beautifulsoup", "scrapy"],
     "Streamlit": ["streamlit"],
-    # Databases
+
     "PostgreSQL": ["postgresql", "postgres"],
     "MySQL": ["mysql"],
     "SQLite": ["sqlite"],
@@ -113,7 +113,7 @@ BUILTIN_SKILLS: dict[str, list[str]] = {
     "Database Design": ["database design", "database systems", "data modeling", "data modelling", "erd"],
     "NoSQL": ["nosql"],
     "Elasticsearch": ["elasticsearch"],
-    # Cloud / DevOps / tooling
+
     "Git": ["git", "github", "gitlab", "version control"],
     "Docker": ["docker", "containers", "containerization"],
     "Kubernetes": ["kubernetes", "k8s"],
@@ -128,7 +128,7 @@ BUILTIN_SKILLS: dict[str, list[str]] = {
     "Kafka": ["kafka"],
     "dbt": ["dbt"],
     "Snowflake": ["snowflake"],
-    # Engineering practice
+
     "Data Structures": ["data structures"],
     "Algorithms": ["algorithms", "algorithm design"],
     "OOP": ["oop", "object-oriented", "object oriented programming"],
@@ -153,7 +153,7 @@ BUILTIN_SKILLS: dict[str, list[str]] = {
     "Communication": ["communication skills", "presentation skills", "presenting insights"],
     "Problem Solving": ["problem solving", "problem-solving", "analytical thinking"],
     "Teamwork": ["teamwork", "team work", "collaboration"],
-    # Cybersecurity / IT
+
     "Penetration Testing": ["penetration testing", "pen testing", "pentesting", "ethical hacking"],
     "SOC": ["soc", "security operations center", "security operations centre"],
     "SIEM": ["siem"],
@@ -173,7 +173,7 @@ BUILTIN_SKILLS: dict[str, list[str]] = {
     "IT Support": ["it support", "help desk", "helpdesk", "technical support", "troubleshooting"],
     "Network Security": ["network security", "vpn", "ids", "ips", "endpoint security"],
     "OWASP": ["owasp", "web security", "application security", "appsec"],
-    # Video / media / design
+
     "Video Editing": ["video editing", "video editor", "montage", "editing videos"],
     "Adobe Premiere Pro": ["premiere pro", "adobe premiere", "premiere"],
     "After Effects": ["after effects"],
@@ -193,7 +193,7 @@ BUILTIN_SKILLS: dict[str, list[str]] = {
     "Videography": ["videography", "cinematography", "camera operation", "filming"],
     "Typography": ["typography"],
     "Prototyping": ["prototyping", "wireframing", "wireframes", "user research", "usability testing"],
-    # Marketing / content / business
+
     "Social Media": ["social media", "social media management", "community management"],
     "Content Writing": ["content writing", "copywriting", "content creation", "scriptwriting"],
     "SEO": ["seo", "search engine optimization"],
@@ -211,8 +211,7 @@ BUILTIN_SKILLS: dict[str, list[str]] = {
     "English": ["english fluent", "fluent english"],
 }
 
-# ESCO labels that are just ordinary words would create false positives in
-# almost any CV, so single generic words don't make the cut.
+
 _ESCO_BLOCKLIST = {
     "read", "write", "plan", "work", "use", "manage", "lead", "team",
     "report", "research", "design", "test", "sell", "teach", "drive",
@@ -257,7 +256,7 @@ def _load_esco_skills() -> dict[str, list[str]]:
             for row in reader:
                 label = (row.get(label_col) or "").strip()
                 words = label.split()
-                # Keep concise, specific labels only.
+
                 if not label or len(words) > 4 or len(label) < 3:
                     continue
                 if len(words) == 1 and label.lower() in _ESCO_BLOCKLIST:
@@ -278,7 +277,7 @@ def _load_esco_skills() -> dict[str, list[str]]:
 @lru_cache(maxsize=1)
 def skill_dictionary() -> dict[str, list[str]]:
     merged = dict(_load_esco_skills())
-    # Built-in spellings win: they're tuned for CVs.
+
     merged.update(BUILTIN_SKILLS)
     return merged
 
@@ -304,7 +303,7 @@ def _alias_index() -> dict[str, str]:
         for alias in [canonical, *aliases]:
             key = " ".join(_tokens(alias))
             if key:
-                # Later entries win, and the built-in spellings come last.
+
                 index[key] = canonical
     return index
 

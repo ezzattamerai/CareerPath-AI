@@ -34,7 +34,7 @@ ROLE_PROFILES: dict[str, dict[str, int]] = {
     "IT Support": {"IT Support":4,"Active Directory":3,"Networking":2,"Linux":1,"Customer Service":2,"Firewalls":1},
 }
 
-# كلمات في عنوان الوظيفة بتقول المجال على طول، ووزنها كبير في المطابقة.
+
 ROLE_TITLE_KEYWORDS: dict[str, list[str]] = {
     "Data Analyst": ["data analyst", "business intelligence", "bi analyst", "reporting analyst"],
     "Data Scientist": ["data scientist", "data science"],
@@ -146,7 +146,7 @@ def cv_review(report: dict) -> dict:
     has_dates = bool(re.search(r"(19|20)\d{2}\s*[-–]\s*((19|20)\d{2}|present|now)", lowered))
 
     checks = [
-        # (الاسم, الوزن, موجود؟, اقتراح لو ناقص)
+
         ("بيانات تواصل (Email)", 8, bool(report["profile"]["email"]),
          "حط إيميل مهني واضح في أول الـ CV، من غيره محدش هيعرف يوصلّك."),
         ("روابط شغلك (GitHub / LinkedIn)", 8,
@@ -260,7 +260,7 @@ def _derived():
             by_role[role].append(job)
 
     for role, role_jobs in by_role.items():
-        if len(role_jobs) < 8:   # عينة صغيرة، البذرة أصدق منها
+        if len(role_jobs) < 8:
             continue
         counts = Counter(skill for job in role_jobs for skill in set(job.skills))
         learned = 0

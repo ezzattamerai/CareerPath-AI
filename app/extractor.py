@@ -50,7 +50,7 @@ def _ocr_page(page) -> str:
 def extract_pdf_text(file_path: str) -> str:
     try:
         import fitz
-    except ImportError as exc:  # pragma: no cover - depends on install
+    except ImportError as exc:
         raise RuntimeError(
             "PyMuPDF is not installed, so PDFs can't be read yet. "
             "Run: pip install -r requirements.txt"
@@ -76,7 +76,7 @@ def extract_pdf_text(file_path: str) -> str:
 def extract_docx_text(file_path: str) -> str:
     try:
         from docx import Document
-    except ImportError as exc:  # pragma: no cover - depends on install
+    except ImportError as exc:
         raise RuntimeError(
             "python-docx is not installed, so DOCX files can't be read yet. "
             "Run: pip install -r requirements.txt"

@@ -51,7 +51,7 @@ def tokenize(text: str) -> list[str]:
         if len(token) < 2 or token in STOPWORDS:
             continue
         tokens.append(token)
-    # Bigrams carry phrases like "machine learning" and "power bi".
+
     tokens.extend(f"{a} {b}" for a, b in zip(tokens, tokens[1:]))
     return tokens
 
@@ -174,13 +174,10 @@ def rank_jobs(cv_text: str, cv_skills: list[str], domain: str = "", limit: int =
     jobs, _ = load_jobs()
     similarities, engine = _text_similarities(cv_text)
 
-    # Raw cosine values live on very different scales for TF-IDF and
-    # embeddings, so we stretch TF-IDF before blending. The raw number still
-    # travels with the result for anyone who wants to check it.
+
     scale = 2.4 if engine == "TF-IDF" else 1.25
 
-    # المجال جزء من الدرجة مش مجرد بونص: من غيره كلمات عامة زي team و
-    # projects بتقرّب وظايف من مجالات ملهاش علاقة بالـ CV.
+
     cv_vector = role_vector(cv_skills)
     scored = []
     for job, raw in zip(jobs, similarities):
@@ -189,15 +186,14 @@ def rank_jobs(cv_text: str, cv_skills: list[str], domain: str = "", limit: int =
         alignment = role_alignment(cv_vector, job.skills, job.title)
         domain_bonus = 0.03 if domain and job.domain and domain.lower() in job.domain.lower() else 0.0
         base = 0.45 * text_score + 0.35 * gap["coverage"] + 0.20 * alignment
-        # المجال بوابة مش بونص: وظيفة من مجال تاني ما ينفعش توصل 42% لمجرد
-        # إن فيها كلمات عامة. لو الداتا مفيهاش مجال الـ CV، النتايج لازم
-        # تبان واطية بصراحة بدل ما تدّعي إنها لقت حاجة.
+
+
         score = min(1.0, base * (0.40 + 0.60 * alignment) + domain_bonus)
         scored.append((score, job, gap, text_score, raw, alignment))
 
     scored.sort(key=lambda item: -item[0])
-    # الداتا مفيهاش شركة أو مكان، فخمس وظايف بنفس العنوان شكلهم نسخ مكررة
-    # حتى لو إعلانات مختلفة. عنوان واحد لكل نتيجة، والأعلى درجة يكسب.
+
+
     picked, seen_titles = [], set()
     for item in scored:
         key = re.sub(r"[^a-z0-9]", "", item[1].title.lower())
@@ -224,10 +220,6 @@ def rank_jobs(cv_text: str, cv_skills: list[str], domain: str = "", limit: int =
 
     return {"engine": engine, "considered": len(jobs), "matches": results}
 
-
-# ---------------------------------------------------------------------------
-# Learning recommendations
-# ---------------------------------------------------------------------------
 
 LEARNING_PATHS: dict[str, dict] = {
     "SQL": {"focus": "Joins, aggregations, CTEs and window functions", "project": "Answer ten business questions from a public sales database", "resource": "Mode SQL Tutorial or PostgreSQL documentation"},
@@ -283,17 +275,17 @@ _GENERIC = {
 
 def learning_recommendations(matches: list[dict], limit: int = 6) -> list[dict]:
     """Rank missing skills by how often they block the best-matching jobs."""
-    # اقتراحات من وظايف مجال تاني بتبقى عبثية (مونتير يتقاله اتعلم Ticketing)
+
     matches = [m for m in matches if m.get("role_alignment", 100) >= 30]
     weight: Counter = Counter()
     appears_in: dict[str, list[str]] = {}
     for position, job in enumerate(matches):
-        # A gap in your best match matters more than one in your eighth.
+
         importance = 1.0 / (1 + position * 0.35)
         from .review import GENERIC_SKILLS
         for skill in job.get("missing_skills", []):
             if skill.lower() in GENERIC_SKILLS:
-                continue  # "اتعلم Communication" مش اقتراح مفيد
+                continue
             weight[skill] += importance
             appears_in.setdefault(skill, []).append(job["title"])
 

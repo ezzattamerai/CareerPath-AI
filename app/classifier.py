@@ -39,7 +39,7 @@ DISPLAY_NAMES = {
     "BPO": "Business Process Outsourcing",
 }
 
-# Keyword evidence per label, only for the no-weights fallback.
+
 KEYWORDS: dict[str, list[str]] = {
     "INFORMATION-TECHNOLOGY": ["python", "software", "programming", "sql", "database", "machine learning", "data", "developer", "computer science", "api", "cloud", "network", "javascript", "java", "algorithm", "dashboard", "pandas"],
     "ENGINEERING": ["mechanical", "electrical", "civil", "autocad", "solidworks", "manufacturing", "maintenance", "hvac", "circuit", "structural"],
@@ -88,8 +88,8 @@ def model_status() -> dict:
     weights = config.MODEL_WEIGHTS.is_file()
     transformers_ready = True
     try:
-        import torch  # noqa: F401
-        import transformers  # noqa: F401
+        import torch
+        import transformers
     except ImportError:
         transformers_ready = False
 
@@ -156,10 +156,8 @@ def _classify_bert(text: str, top_k: int) -> list[dict] | None:
     if loaded is None:
         return None
     tokenizer, model, torch = loaded
-    # نفس طريقة التدريب بالظبط: نص واحد مقصوص عند 512 token. جرّبنا تقسيم
-    # الـ CV نوافذ ومتوسط النتايج، فالثقة وطيت، لأن النوافذ الأخيرة
-    # (تعليم وشهادات ولغات) بتخفف إشارة المهارات والخبرة، ولأن الموديل
-    # ما اتدربش على نوافذ أصلًا.
+
+
     inputs = tokenizer(
         text, return_tensors="pt", truncation=True, max_length=512, padding=True
     )
@@ -185,7 +183,7 @@ def _classify_keywords(text: str, top_k: int) -> list[dict]:
         for keyword in KEYWORDS.get(label, []):
             hits = len(re.findall(rf"(?<!\w){re.escape(keyword)}(?!\w)", lowered))
             if hits:
-                # Repeated mentions count, but with diminishing returns.
+
                 score += 1.0 + math.log(hits)
         scores[label] = score
 
