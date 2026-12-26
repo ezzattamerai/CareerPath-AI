@@ -1,21 +1,3 @@
-"""Loading the job pool the CV gets matched against.
-
-The dataset itself never travelled through chat, so this loader is deliberately
-forgiving about column names: it looks for the usual spellings of title,
-description, skills, company and location, and it works with the exact file
-names from the collected dataset::
-
-    data/processed/jobs_real_train.csv     (also _val, _test)
-    data/processed/jobs_synthetic_train.csv
-    data/processed/synthetic_jobs_structured.csv
-    data/processed/careerpath_master.csv
-
-Real postings load first, synthetic ones only top the pool up, and duplicates
-(same title + same opening of the description) collapse into one. When no
-dataset is present at all, the app falls back to a small built-in sample so
-the interface can be demoed end to end -- the UI always says which mode it's in.
-"""
-
 from __future__ import annotations
 
 import csv
@@ -160,7 +142,6 @@ def _read_jobs_file(path: Path, source: str, budget: int) -> list[Job]:
 
 @lru_cache(maxsize=1)
 def load_jobs() -> tuple[list[Job], dict]:
-    """Return (jobs, status). Cached for the life of the process."""
     jobs: list[Job] = []
     seen: set[tuple[str, str]] = set()
     files_used = []
@@ -205,7 +186,6 @@ def load_jobs() -> tuple[list[Job], dict]:
 
 
 def dataset_inventory() -> dict:
-    """Which expected dataset files are actually on disk right now."""
     def listing(directory: Path) -> list[dict]:
         if not directory.is_dir():
             return []

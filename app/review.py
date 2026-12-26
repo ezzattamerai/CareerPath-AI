@@ -1,9 +1,3 @@
-"""تحليل إضافي للواجهة: توافق الأدوار، تصنيف المهارات، ومراجعة الـ CV نفسه.
-
-موديل BERT بيصنّف المجال العام (24 مجال)، لكن البروبوزال مستهدف خمس وظايف
-تقنية. عشان كده ``role_fit`` بيقارن مهارات الـ CV بملف مهارات كل دور من
-الخمسة، والنتيجة بتتعرض باسمها الحقيقي: مقارنة مهارات، مش تنبؤ موديل.
-"""
 from __future__ import annotations
 
 import re
@@ -101,7 +95,6 @@ SKILL_CATEGORIES: dict[str, list[str]] = {
 
 
 def role_fit(cv_skills: list[str]) -> list[dict]:
-    """نسبة توافق الـ CV مع كل دور من الخمسة، مرتبة من الأقرب."""
     have = {s.lower() for s in cv_skills}
     rows = []
     for role, profile in role_profiles().items():
@@ -132,11 +125,6 @@ def categorize(cv_skills: list[str]) -> dict[str, list[str]]:
 
 
 def cv_review(report: dict) -> dict:
-    """درجة جاهزية الـ CV، وإيه الموجود وإيه الناقص وازاي يتصلح.
-
-    الدرجة دي عن اكتمال الـ CV نفسه وجودة عرضه، مش عن قوتك التقنية.
-    كل بند ليه وزن وسبب واضح، عشان الرقم ما يبقاش غامض.
-    """
     sections = report["sections"]
     text = report["cleaned_text"]
     lowered = text.lower()
@@ -194,7 +182,6 @@ GENERIC_SKILLS = {
 
 
 def role_vector(cv_skills: list[str], title: str = "") -> dict[str, float]:
-    """درجة كل مجال: مهارات موزونة، وعنوان الوظيفة ليه وزن كبير لو موجود."""
     have = {s.lower() for s in cv_skills}
     lowered = f" {title.lower()} "
     vector = {}
@@ -208,11 +195,6 @@ def role_vector(cv_skills: list[str], title: str = "") -> dict[str, float]:
 
 
 def role_alignment(cv_vector: dict[str, float], job_skills: list[str], job_title: str) -> float:
-    """من 0 لـ 1: الوظيفة دي من نفس مجال الـ CV ولا لأ؟
-
-    تشابه cosine بين متجهي المجالات، فبتاع السايبر مش هيطلعله وظايف
-    مونتاج عشان فيها كلمات مشتركة زي team وprojects.
-    """
     import math
 
     job_vector = role_vector(job_skills, job_title)
@@ -234,13 +216,6 @@ def _role_from_title(title: str) -> str | None:
 
 @lru_cache(maxsize=1)
 def _derived():
-    """ملفات المجالات، متعلمة من وظايف الداتا لما تكون موجودة.
-
-    المكتوب يدويًا فوق ده بذرة بس: أسماء المجالات وكلمات العناوين ومهارات
-    أساسية. لما الداتا تبقى راكبة، كل وظيفة بتتصنف من عنوانها، والمهارات
-    اللي بتتكرر فعلًا في وظايف المجال بتدخل ملفه بوزن على قد تكرارها. كده
-    المجال بيوصف سوق الداتا بتاعتك، مش رأيي أنا في المجال.
-    """
     profiles = {role: dict(profile) for role, profile in ROLE_PROFILES.items()}
     info = {"source": "seed", "jobs_used": 0, "roles": {}}
     try:

@@ -1,11 +1,3 @@
-"""CareerPath AI — واجهة Streamlit.
-
-ارفع الـ CV وخد أربع حاجات: ملفك ومهاراتك مصنفة مع توافقك مع كل دور،
-الوظايف مرتبة، المهارات اللي محتاج تطورها، وتحليل للـ CV نفسه وإيه الناقص فيه.
-
-التشغيل:  streamlit run streamlit_app.py
-"""
-
 from __future__ import annotations
 
 import html

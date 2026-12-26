@@ -1,12 +1,3 @@
-"""Evaluation numbers, transcribed from member 3's reports.
-
-The originals live in ``docs/reports/bert_report.txt`` and
-``docs/reports/baseline_report.txt``. Nothing here is rounded up or invented:
-249 test resumes, 24 classes, and the weak classes stay visible because the
-proposal explicitly says not to claim accuracy you can't document.
-"""
-
-
 PER_CLASS = [
     ("ACCOUNTANT", 12, 1.00, 0.73),
     ("ADVOCATE", 12, 0.87, 0.43),

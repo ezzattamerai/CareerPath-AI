@@ -1,18 +1,3 @@
-"""Domain classification (member 3's BERT model, plus the missing wrapper).
-
-Member 3 delivered the trained model, the label map and both evaluation
-reports, but no inference code, and the weights file itself was too large to
-send through chat. So this module:
-
-* loads ``models/domain_classifier/`` with Transformers the moment
-  ``model.safetensors`` appears in it, and
-* until then, falls back to a transparent keyword scorer over the same 24
-  labels, clearly labelled as a fallback everywhere it surfaces. The site
-  never dresses the fallback up as the trained model.
-
-``classify_domain(text)`` is the signature the proposal promised.
-"""
-
 from __future__ import annotations
 
 import json
@@ -118,12 +103,6 @@ _BERT: dict = {}
 
 
 def _bert():
-    """الموديل المحمّل، أو None مع سبب مكتوب في _BERT['error'].
-
-    مهم: الفشل مش بيتحفظ في كاش دائم. النسخة الأولى كانت بتستخدم
-    lru_cache، فلو السيرفر اشتغل قبل ما تحط الأوزان، كان هيفضل فاكر
-    إنها مش موجودة لحد ما تعيد التشغيل، ومن غير ما يقول ليه.
-    """
     if "model" in _BERT:
         return _BERT["model"]
     if not config.MODEL_WEIGHTS.is_file() and not (config.MODEL_DIR / "pytorch_model.bin").is_file():

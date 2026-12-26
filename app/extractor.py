@@ -1,20 +1,3 @@
-"""Resume text extraction and preprocessing.
-
-This is team member 2's module (``resume_extractor.py``), kept as they wrote
-it, with three integration changes:
-
-1. The Tesseract path comes from the ``TESSERACT_CMD`` environment variable
-   instead of a hard-coded Windows path, and OCR quietly switches off when
-   Tesseract or pytesseract isn't available.
-2. ``fitz`` / ``docx`` are imported inside the functions so the web app still
-   starts (in paste-text mode) before the optional dependencies are installed.
-3. The command-line demo moved out; the web layer calls ``extract_text`` and
-   ``preprocess_resume`` directly.
-
-The simpler duplicate logic in ``resume_preprocessing.py`` wasn't kept -- this
-file already has the better version of both functions.
-"""
-
 from __future__ import annotations
 
 import os
@@ -25,7 +8,6 @@ OCR_MIN_TEXT_CHARS = 30
 
 
 def _ocr_page(page) -> str:
-    """Run Tesseract on a rendered PDF page. Returns '' when OCR is unusable."""
     try:
         import fitz
         import pytesseract

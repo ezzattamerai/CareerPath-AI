@@ -1,11 +1,3 @@
-"""Built-in sample postings.
-
-These exist for one reason: the site should be demoable before the collected
-dataset is dropped into ``data/``. They're written around the proposal's five
-target roles, and the interface labels them as samples whenever they're in
-use. The moment real CSVs appear, this file stops mattering.
-"""
-
 from .dataset import Job
 
 SAMPLE_JOBS = [

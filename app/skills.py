@@ -1,21 +1,3 @@
-"""Skill extraction.
-
-Member 4's task wasn't available when the site was built, so this module
-implements the proposal's plan directly and keeps the door open for their
-version: keep the ``extract_skills(text) -> list[str]`` signature and the rest
-of the app won't notice the swap.
-
-Two sources feed the dictionary:
-
-* a built-in catalogue of technical skills with their common spellings
-  (``sklearn`` -> Scikit-learn, ``postgres`` -> PostgreSQL, ...), so the app
-  works before the dataset arrives;
-* the ESCO export in ``data/processed/esco_skills.csv`` (or
-  ``data/raw/esco/skills_en.csv``) once the dataset is dropped in. ESCO has
-  thousands of entries, many of them long phrases, so we only adopt short
-  labels that don't collide with ordinary English words.
-"""
-
 from __future__ import annotations
 
 import csv
@@ -291,13 +273,6 @@ def _tokens(text: str) -> list[str]:
 
 @lru_cache(maxsize=1)
 def _alias_index() -> dict[str, str]:
-    """Tokenised alias -> canonical name.
-
-    ESCO brings thousands of labels with it, so extraction looks phrases up
-    in this dictionary instead of running a regular expression per skill.
-    That is the difference between loading a few thousand postings in a
-    second and appearing to hang on a blank page.
-    """
     index: dict[str, str] = {}
     for canonical, aliases in skill_dictionary().items():
         for alias in [canonical, *aliases]:
@@ -309,7 +284,6 @@ def _alias_index() -> dict[str, str]:
 
 
 def extract_skills(text: str) -> list[str]:
-    """Return the canonical skills mentioned in ``text``, in order of appearance."""
     if not text:
         return []
     tokens = _tokens(text)
@@ -326,8 +300,6 @@ def extract_skills(text: str) -> list[str]:
 
 
 def normalize_skills(raw) -> list[str]:
-    """Turn a dataset skills cell (list, JSON-ish string, or delimited text)
-    into canonical skill names where we know them."""
     if raw is None:
         return []
     if isinstance(raw, (list, tuple, set)):

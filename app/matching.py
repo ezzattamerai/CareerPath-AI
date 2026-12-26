@@ -1,21 +1,3 @@
-"""Job ranking and skill-gap analysis (members 5 and 6, implemented here).
-
-The proposal asks for a TF-IDF baseline and a Sentence-BERT semantic model,
-with every score explained rather than presented as a bare number. This module
-does exactly that, and it's honest about which engine produced a result:
-
-* **TF-IDF + cosine** always runs. It's implemented with the standard library
-  so the base install stays light, and it's fast enough for a few thousand
-  postings.
-* **Sentence-BERT** kicks in only when ``CAREERPATH_USE_SBERT=1`` and
-  ``sentence-transformers`` is installed, because that pulls in torch and
-  downloads weights on first use.
-
-The headline score blends text similarity with skill coverage, and the API
-returns both ingredients so the interface can show its working. It is a
-similarity indicator, never a probability of being hired.
-"""
-
 from __future__ import annotations
 
 import math
@@ -96,7 +78,6 @@ def _tfidf_index() -> TfidfIndex:
 
 @lru_cache(maxsize=1)
 def _sbert():
-    """(model, job_embeddings) or None when semantic matching isn't available."""
     if not config.USE_SBERT:
         return None
     try:
@@ -274,7 +255,6 @@ _GENERIC = {
 
 
 def learning_recommendations(matches: list[dict], limit: int = 6) -> list[dict]:
-    """Rank missing skills by how often they block the best-matching jobs."""
 
     matches = [m for m in matches if m.get("role_alignment", 100) >= 30]
     weight: Counter = Counter()

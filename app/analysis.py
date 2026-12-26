@@ -1,10 +1,3 @@
-"""One CV in, one report out.
-
-Both interfaces call this: the Streamlit app the team presents with, and the
-optional FastAPI site. Keeping the journey in a single place means the two
-can never quietly disagree about what a report contains.
-"""
-
 from __future__ import annotations
 
 import re
@@ -18,7 +11,6 @@ DISCLAIMER = (
 
 
 def _profile(sections: dict, cleaned: str) -> dict:
-    """A few human details for the top of the report, when the CV states them."""
     header = sections.get("Other Information", "")
     first_lines = [line.strip() for line in (header or cleaned).split("\n") if line.strip()]
     name = ""

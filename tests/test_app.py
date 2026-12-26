@@ -1,5 +1,3 @@
-"""Smoke tests:  python -m pytest tests -q   (or just run this file)"""
-
 import sys
 from pathlib import Path
 

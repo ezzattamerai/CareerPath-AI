@@ -1,10 +1,3 @@
-"""فحص شامل: الداتا بتتقرا؟ الموديل متدرب؟ المشروع شغال من أوله لآخره؟
-
-شغّله من فولدر المشروع:  python verify_project.py
-بيطبع PASS / WARN / FAIL لكل فحص مع الرقم اللي وراه، وبيحفظ نسخة في
-verification_report.txt تنفع دليل في العرض أو التقرير.
-"""
-
 import csv
 import importlib
 import json

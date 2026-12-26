@@ -1,15 +1,3 @@
-"""Central paths and settings for CareerPath AI.
-
-Everything the user drops in by hand lives in two places:
-
-* ``data/``   -- the collected dataset (``data/processed`` and ``data/raw``,
-  exactly the structure the dataset was built with)
-* ``models/domain_classifier/model.safetensors`` -- the trained BERT weights
-
-Both locations can be moved with the ``CAREERPATH_DATA_DIR`` and
-``CAREERPATH_MODEL_DIR`` environment variables.
-"""
-
 from __future__ import annotations
 
 import os
